@@ -39,8 +39,8 @@ class DesApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
         self.title("DES Message Encryption & Security Analysis")
-        self.geometry("800x640")
-        self.minsize(720, 580)
+        self.geometry("880x700")
+        self.minsize(760, 640)
         self.configure(bg=BG_APP)
 
         self._bf_running = False
@@ -216,31 +216,33 @@ class DesApp(tk.Tk):
         self.enc_plain.insert("1.0", "Hello, this is a secret message!")
 
         key_row = ttk.Frame(card, style="Card.TFrame")
-        key_row.pack(fill="x", pady=(0, 16))
+        key_row.pack(fill="x", pady=(0, 10))
 
         ttk.Label(key_row, text="Secret Key:", style="Card.TLabel").pack(side="left")
         self.enc_key_var = tk.StringVar(value="MyKey123")
-        self.enc_key_entry = self._make_entry(key_row, self.enc_key_var, width=22, show="•")
-        self.enc_key_entry.pack(side="left", padx=(8, 8))
+        self.enc_key_entry = self._make_entry(key_row, self.enc_key_var, width=24, show="•")
+        self.enc_key_entry.pack(side="left", padx=(8, 10))
 
         self.enc_show_key = tk.BooleanVar(value=False)
         ttk.Checkbutton(
             key_row,
-            text="Show",
+            text="Show key",
             variable=self.enc_show_key,
             command=lambda: self.enc_key_entry.configure(show="" if self.enc_show_key.get() else "•"),
-        ).pack(side="left", padx=(0, 14))
+        ).pack(side="left")
 
-        ttk.Button(key_row, text="Encrypt", style="Primary.TButton", command=self._on_encrypt).pack(side="left")
-        ttk.Button(key_row, text="Copy", style="Secondary.TButton", command=self._copy_ciphertext).pack(
+        btn_row = ttk.Frame(card, style="Card.TFrame")
+        btn_row.pack(fill="x", pady=(0, 16))
+        ttk.Button(btn_row, text="Encrypt", style="Primary.TButton", command=self._on_encrypt).pack(side="left")
+        ttk.Button(btn_row, text="Copy Ciphertext", style="Secondary.TButton", command=self._copy_ciphertext).pack(
             side="left", padx=(8, 0)
         )
         ttk.Button(
-            key_row,
+            btn_row,
             text="Send to Decrypt →",
             style="Secondary.TButton",
             command=self._send_to_decrypt,
-        ).pack(side="right")
+        ).pack(side="left", padx=(8, 0))
 
         ttk.Label(card, text="Encrypted Ciphertext", style="Heading.TLabel").pack(anchor="w")
         self.enc_cipher = self._make_text(card, height=5, mono=True)
@@ -297,23 +299,25 @@ class DesApp(tk.Tk):
         self.dec_cipher.pack(fill="x", pady=(6, 14))
 
         key_row = ttk.Frame(card, style="Card.TFrame")
-        key_row.pack(fill="x", pady=(0, 16))
+        key_row.pack(fill="x", pady=(0, 10))
 
         ttk.Label(key_row, text="Secret Key:", style="Card.TLabel").pack(side="left")
         self.dec_key_var = tk.StringVar(value="MyKey123")
-        self.dec_key_entry = self._make_entry(key_row, self.dec_key_var, width=22, show="•")
-        self.dec_key_entry.pack(side="left", padx=(8, 8))
+        self.dec_key_entry = self._make_entry(key_row, self.dec_key_var, width=24, show="•")
+        self.dec_key_entry.pack(side="left", padx=(8, 10))
 
         self.dec_show_key = tk.BooleanVar(value=False)
         ttk.Checkbutton(
             key_row,
-            text="Show",
+            text="Show key",
             variable=self.dec_show_key,
             command=lambda: self.dec_key_entry.configure(show="" if self.dec_show_key.get() else "•"),
-        ).pack(side="left", padx=(0, 14))
+        ).pack(side="left")
 
-        ttk.Button(key_row, text="Decrypt", style="Primary.TButton", command=self._on_decrypt).pack(side="left")
-        ttk.Button(key_row, text="Clear", style="Secondary.TButton", command=self._clear_decrypt).pack(
+        btn_row = ttk.Frame(card, style="Card.TFrame")
+        btn_row.pack(fill="x", pady=(0, 16))
+        ttk.Button(btn_row, text="Decrypt", style="Primary.TButton", command=self._on_decrypt).pack(side="left")
+        ttk.Button(btn_row, text="Clear", style="Secondary.TButton", command=self._clear_decrypt).pack(
             side="left", padx=(8, 0)
         )
 
@@ -361,24 +365,26 @@ class DesApp(tk.Tk):
         ).pack(anchor="w", pady=(2, 10))
 
         av_row = ttk.Frame(card, style="Card.TFrame")
-        av_row.pack(fill="x", pady=(0, 10))
+        av_row.pack(fill="x", pady=(0, 8))
 
         ttk.Label(av_row, text="Message:", style="Card.TLabel").pack(side="left")
         self.av_pt_var = tk.StringVar(value="TestMsg1")
-        self._make_entry(av_row, self.av_pt_var, width=13).pack(side="left", padx=(6, 12))
+        self._make_entry(av_row, self.av_pt_var, width=16).pack(side="left", padx=(6, 16))
 
         ttk.Label(av_row, text="Key:", style="Card.TLabel").pack(side="left")
         self.av_key_var = tk.StringVar(value="MyKey123")
-        self._make_entry(av_row, self.av_key_var, width=13).pack(side="left", padx=(6, 14))
+        self._make_entry(av_row, self.av_key_var, width=16).pack(side="left", padx=(6, 0))
 
+        av_btn_row = ttk.Frame(card, style="Card.TFrame")
+        av_btn_row.pack(fill="x", pady=(0, 10))
         ttk.Button(
-            av_row,
+            av_btn_row,
             text="Flip 1 Bit in Message",
             style="Primary.TButton",
             command=lambda: self._run_avalanche("plaintext"),
         ).pack(side="left", padx=(0, 8))
         ttk.Button(
-            av_row,
+            av_btn_row,
             text="Flip 1 Bit in Key",
             style="Secondary.TButton",
             command=lambda: self._run_avalanche("key"),
