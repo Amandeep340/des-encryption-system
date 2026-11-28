@@ -45,6 +45,7 @@ class DesApp(tk.Tk):
 
         self._bf_running = False
         self._bf_stop = False
+        self.protocol("WM_DELETE_WINDOW", self._on_close)
 
         self._configure_styles()
         self._build_header()
@@ -489,7 +490,10 @@ class DesApp(tk.Tk):
 
         def progress_cb(attempts: int, total: int) -> None:
             pct = (attempts / total) * 100.0
-            self.after(0, lambda: self.bf_progress.configure(value=pct))
+            try:
+                self.after(0, lambda: self.bf_progress.configure(value=pct))
+            except (RuntimeError, tk.TclError):
+                pass
 
         def worker() -> None:
             res = des_core.run_reduced_brute_force(
@@ -498,9 +502,16 @@ class DesApp(tk.Tk):
                 progress_cb=progress_cb,
                 stop_flag=lambda: self._bf_stop,
             )
-            self.after(0, lambda: self._on_brute_force_done(res))
+            try:
+                self.after(0, lambda: self._on_brute_force_done(res))
+            except (RuntimeError, tk.TclError):
+                pass
 
         threading.Thread(target=worker, daemon=True).start()
+
+    def _on_close(self) -> None:
+        self._bf_stop = True
+        self.destroy()
 
     def _stop_brute_force(self) -> None:
         self._bf_stop = True
