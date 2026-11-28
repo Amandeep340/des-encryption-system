@@ -1,4 +1,5 @@
-# DES-Based Message Encryption System (PBA 1)
+# DES-Based Message Encryption System #
+
 
 A pure-Python desktop GUI application (`tkinter`) that implements the **Data Encryption Standard (DES — FIPS 46-3)** from scratch and demonstrates why 56-bit DES is no longer secure.
 
